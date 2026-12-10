@@ -1,8 +1,7 @@
-# fmcg-trade-census-master-data-analytics
+# F&B Outlet Master Data Quality & Coverage Analysis 
 End-to-end BI portfolio project simulating an 800-outlet HCMC Trade Census: Python data simulation, Power Query master data cleansing, DAX KPIs, and Power BI coverage &amp; operations tracking.
-# FMCG Trade Census Master Data Hygiene & Market Coverage Analytics (Ho Chi Minh City)
 
-> **⚠️ DISCLAIMER:** This is a **simulated dataset** created strictly for portfolio demonstration and analytical showcase purposes. **It does NOT represent official data, commercial metrics, or standard SLAs* or any specific FMCG organization. Base venue names and geographic coordinates are sourced from OpenStreetMap (**© OpenStreetMap contributors**).
+> **⚠️ DISCLAIMER:** This is a **simulated dataset** created strictly for portfolio demonstration and analytical showcase purposes. **It does NOT represent official data, commercial metrics, or standard SLAs*. Base venue names and geographic coordinates are sourced from OpenStreetMap (**© OpenStreetMap contributors**).
 
 ---
 
@@ -94,17 +93,13 @@ All rates use total rows in `Outlets` (**800 records**) as the denominator unles
 * **Analytical Commentary:** Monitoring pending verification records by surveyor team and potential tier helps illustrate how an operations team could identify workload concentration and prioritize follow-up activities, alongside a prioritized action table of unverified Tier A outlets.
 * **Proposed Monitoring Rule:** A conceptual 7-day verification target could be introduced for pending Tier A outlets. This is a proposed portfolio governance benchmark, not an official or industry-standard SLA. Actual SLA monitoring would require reliable verification request and completion timestamps.
 
-## 6. Repository Structure
-
-text ├── data/ │   ├── osm_raw.csv                   # Raw OpenStreetMap venue extract (3,192 venues) │   ├── Outlets_Raw_Dirty.csv         # Simulated 800-record dataset with seeded anomalies │   ├── Data_Issue_Log.csv            # Event-level anomaly audit log │   ├── Dim_District.csv              # District & Region lookup table │   └── Dim_Channel.csv               # Channel & Segment lookup table ├── scripts/ │   ├── fetch_osm.py                  # Python script querying Overpass API │   └── generate_census.py            # Python script for sampling, synthetic attributes & anomaly injection ├── images/ │   ├── page1_master_data_hygiene.png │   ├── page2_market_coverage.png │   └── page3_field_operations.png ├── Trade_Census_Master_Data.pbix     # Power BI Desktop report file ├── Trade_Census_Dashboard_3Pages.pdf # Exported 3-page PDF for quick viewing └── README.md                         # Project documentation 
-
-## 7. Project Limitations & Future Improvements
+## 6. Project Limitations & Future Improvements
 
 * **Synthetic Operational & Commercial Attributes:** Potential_Tier, Status, Verification_Status, and Last_Updated are synthetically generated. In a production environment, outlet tiering should be driven by actual sell-in/sell-out volume data from DMS/ERP systems.
 * **Record Refresh vs. Field Visit Date:** Last_Updated models system record modification timestamps rather than verified GPS check-in dates from field visits, and the dataset does not track request submission timestamps required for formal SLA auditing.
 * **Advanced Deduplication:** Current duplicate detection uses exact composite key matching (Phone_Clean + Address_Clean). Future iterations can integrate fuzzy string matching (e.g., Levenshtein distance) to detect near-duplicate venue names with minor spelling variations.
 
-## 8. License & Attribution
+## 7. License & Attribution
 
 * **OpenStreetMap Data:** Base venue data is © OpenStreetMap contributors and available under the Open Database License (ODbL). See OpenStreetMap Copyright and License.
 * **Original Code:** Original project Python scripts (fetch_osm.py, generate_census.py) are released under the MIT License.
